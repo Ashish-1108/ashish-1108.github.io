@@ -62,10 +62,12 @@
   }
   </script>
 
-  <!-- Google Fonts: Lato -->
+  <!-- Google Fonts: Lato (non-blocking, metric-stable fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=optional">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=optional" rel="stylesheet"></noscript>
 
   <style>
     /* =====================================================
@@ -371,6 +373,16 @@
       margin-top: 2px;
     }
 
+    /* Subtle accessible underline for inline links in body/muted text */
+    .bio-text p a,
+    .news-list a,
+    .timeline-sub a,
+    .site-footer a {
+      text-decoration: underline;
+      text-decoration-color: rgba(23, 114, 208, 0.35);
+      text-underline-offset: 2px;
+    }
+
     /* =====================================================
        FOOTER
     ===================================================== */
@@ -380,7 +392,7 @@
       border-top: 1px solid #eaeaea;
       text-align: right;
       font-size: 12.5px;
-      color: #999999;
+      color: #666666;
     }
 
     /* =====================================================
@@ -427,6 +439,7 @@
 </head>
 <body>
 <div class="container">
+<main>
 
   <!-- ============================================================
        BIO / HEADER
@@ -512,6 +525,9 @@
     <div class="paper-thumb">
       <img src="images/fig_architecture_prism.webp"
            alt="PRISM architecture diagram"
+           width="2921"
+           height="901"
+           style="height: auto;"
            loading="lazy">
     </div>
     <div class="paper-details">
@@ -527,7 +543,7 @@
       <div class="paper-award">ACM SIGIR Student Travel Grant Award</div>
       <div class="paper-links">
         <a href="https://doi.org/10.1145/3799682.3840694" target="_blank" rel="noopener">[ACM DOI / PDF]</a>
-        <a href="https://arxiv.org/abs/2608.15037" target="_blank" rel="noopener">[arXiv]</a>
+        <a href="https://arxiv.org/abs/2608.15037" target="_blank" rel="noopener">[arXiv Preprint]</a>
         <a href="https://github.com/Ashish-1108/PRISM" target="_blank" rel="noopener">[Code]</a>
         <button class="bibtex-toggle" onclick="toggleBibtex('bibtex-prism')" aria-expanded="false" aria-controls="bibtex-prism">[BibTeX]</button>
       </div>
@@ -644,6 +660,8 @@
 
   </ul>
 
+
+  </main>
 
   <!-- ============================================================
        FOOTER
